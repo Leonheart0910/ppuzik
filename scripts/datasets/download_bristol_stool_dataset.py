@@ -16,7 +16,7 @@ DEFAULT_METADATA_FILENAME = "_DOWNLOAD_METADATA.json"
 
 
 def repo_root() -> Path:
-    return Path(__file__).resolve().parents[1]
+    return Path(__file__).resolve().parents[2]
 
 
 def fail(message: str, exit_code: int = 1) -> "None":
@@ -145,4 +145,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -35,7 +35,7 @@
 ## 5. 사용자 시나리오
 
 - Happy path:
-  - 개발자가 `scripts/`의 다운로드 스크립트를 실행한다.
+  - 개발자가 `scripts/datasets/download_bristol_stool_dataset.py`를 실행한다.
   - 데이터가 `data/external/bristol-stool-categorized-photos/` 아래로 준비된다.
   - 스크립트가 데이터 경로와 간단한 요약(파일 수, 최상위 디렉터리 등)을 출력한다.
 - Edge cases:
@@ -45,7 +45,7 @@
 
 ## 6. 기능 요구사항 (Functional Requirements)
 
-- `scripts/`에 데이터셋 다운로드 스크립트를 제공한다.
+- `scripts/datasets/`에 데이터셋 다운로드 스크립트를 제공한다.
   - 기본 데이터셋: `tomerzilbershtein/bristol-stool-categorized-photos`
   - 기본 출력 경로: `data/external/bristol-stool-categorized-photos/`
   - 동작 옵션: `--force`, `--mode (copy|symlink|hardlink)`(선택)
@@ -96,7 +96,7 @@
 ## 10. Acceptance Criteria (AC)
 
 - [x] `docs/specs/2025-12-24-dataset-bristol-stool-images.md`가 존재하고, 데이터셋 소스/경로/원칙이 명시되어 있다.
-- [x] `scripts/`에 데이터셋 다운로드 스크립트가 추가되어 있다.
+- [x] `scripts/datasets/`에 데이터셋 다운로드 스크립트가 추가되어 있다.
 - [x] `data/README.md`가 추가되어 있고, 데이터 저장 규칙이 문서화되어 있다.
 - [x] `.gitignore`에 데이터 디렉터리(`data/`)가 커밋되지 않도록 규칙이 포함되어 있다.
 - [x] 스크립트를 실행하면 데이터셋이 다운로드되고, 결과 경로가 출력된다.
@@ -107,7 +107,7 @@
 - Unit:
   - (선택) 스크립트의 경로 검증/옵션 파싱 로직을 단위 테스트한다.
 - Integration:
-  - 로컬에서 `python scripts/download_bristol_stool_dataset.py` 실행 → `data/external/...`에 파일이 생성되는지 확인.
+  - 로컬에서 `python scripts/datasets/download_bristol_stool_dataset.py` 실행 → `data/external/...`에 파일이 생성되는지 확인.
 - E2E/Manual:
   - `.git status`로 `data/`가 추적되지 않는지 확인.
   - 데이터 최상위 구조(디렉터리명/카테고리 폴더) 확인 후 본 스펙의 “라벨/디렉터리 구조”에 기록.

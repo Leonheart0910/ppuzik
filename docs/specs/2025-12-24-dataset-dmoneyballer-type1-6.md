@@ -47,7 +47,7 @@
 
 ## 6. 기능 요구사항 (Functional Requirements)
 
-- `scripts/`에 type1~6 다운로드 스크립트를 제공한다.
+- `scripts/datasets/`에 type1~6 다운로드 스크립트를 제공한다.
   - 기본 출력 루트: `data/external/dmoneyballer/`
   - 타입별 출력: `data/external/dmoneyballer/type1` … `type6`
   - 옵션: `--types`, `--force`, `--mode (copy|symlink|hardlink)`
@@ -95,14 +95,14 @@
 ## 10. Acceptance Criteria (AC)
 
 - [x] `docs/specs/2025-12-24-dataset-dmoneyballer-type1-6.md`가 추가되어 있다.
-- [x] `scripts/`에 type1~6 다운로드 스크립트가 추가되어 있다.
+- [x] `scripts/datasets/`에 type1~6 다운로드 스크립트가 추가되어 있다.
 - [x] 스크립트 실행으로 `data/external/dmoneyballer/type1`…`type6`가 생성된다.
 - [x] 다운로드 후 실제 데이터 구조/샘플 수를 스펙에 반영한다.
 
 ## 11. Test Plan
 
 - Integration:
-  - `python scripts/download_dmoneyballer_types.py` 실행
+  - `python scripts/datasets/download_dmoneyballer_types.py` 실행
   - 각 타입 디렉터리 생성 및 파일 존재 확인
 - Manual:
   - `.git status`로 `data/`가 Git에 포함되지 않는지 확인

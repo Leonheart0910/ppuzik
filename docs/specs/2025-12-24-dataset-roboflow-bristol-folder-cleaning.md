@@ -50,7 +50,7 @@
 
 ## 6. 기능 요구사항 (Functional Requirements)
 
-- `scripts/prepare_roboflow_bristol_datasets.py`(가칭)를 제공한다.
+- `scripts/datasets/prepare_roboflow_bristol_datasets.py`를 제공한다.
 - 입력:
   - 기본 입력 데이터셋 3종(위 경로들)
   - 또는 `--sources`로 경로를 명시할 수 있다.
@@ -101,7 +101,7 @@
 
 ### 출력(정제 결과, 기본 옵션)
 
-- 명령: `python scripts/prepare_roboflow_bristol_datasets.py`
+- 명령: `python scripts/datasets/prepare_roboflow_bristol_datasets.py`
   - 기본 split 정책: `priority`
   - 기본 `Mixed` 처리: 제외
 - 출력 경로: `data/processed/bristol-roboflow-merged/`
@@ -119,7 +119,7 @@
 ## 10. Acceptance Criteria (AC)
 
 - [x] 본 스펙 파일이 추가되어 있다.
-- [x] `scripts/prepare_roboflow_bristol_datasets.py`(또는 동등 스크립트)가 추가되어 있다.
+- [x] `scripts/datasets/prepare_roboflow_bristol_datasets.py`가 추가되어 있다.
 - [x] 스크립트 실행으로 `data/processed/bristol-roboflow-merged/`가 생성된다.
 - [x] 라벨 폴더명이 `Type-1`~`Type-7`로 표준화되어 있다.
 - [x] 중복 이미지가 제거되고, split 충돌 정책이 적용된다.

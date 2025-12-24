@@ -33,7 +33,7 @@ unzip data/external.zip -d data/external
 ### 2) 정제/통합 실행
 
 ```bash
-python3 scripts/prepare_roboflow_bristol_datasets.py --force
+python3 scripts/datasets/prepare_roboflow_bristol_datasets.py --force
 ```
 
 출력:

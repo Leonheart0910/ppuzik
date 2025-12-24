@@ -10,7 +10,7 @@
 Kaggle 데이터셋 `tomerzilbershtein/bristol-stool-categorized-photos`를 프로젝트 경로로 내려받으려면:
 
 ```bash
-python scripts/download_bristol_stool_dataset.py
+python scripts/datasets/download_bristol_stool_dataset.py
 ```
 
 Kaggle 인증이 필요합니다(예: `~/.kaggle/kaggle.json`).
@@ -25,7 +25,7 @@ Kaggle 인증이 필요합니다(예: `~/.kaggle/kaggle.json`).
 타입별로 분리된 Kaggle 데이터셋(`dmoneyballer/type1`…`type6`)을 내려받으려면:
 
 ```bash
-python scripts/download_dmoneyballer_types.py
+python scripts/datasets/download_dmoneyballer_types.py
 ```
 
 다운로드 후 주요 경로:
@@ -37,7 +37,7 @@ python scripts/download_dmoneyballer_types.py
 Roboflow Universe에서 Export한 folder-format 데이터셋(예: `data/external/*.folder`)을 학습에 쓰기 좋게 정제/통합하려면:
 
 ```bash
-python scripts/prepare_roboflow_bristol_datasets.py
+python scripts/datasets/prepare_roboflow_bristol_datasets.py
 ```
 
 기본 출력:
