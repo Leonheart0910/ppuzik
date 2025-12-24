@@ -31,3 +31,15 @@ python scripts/download_dmoneyballer_types.py
 다운로드 후 주요 경로:
 
 - `data/external/dmoneyballer/type1` … `type6`
+
+## Roboflow folder 데이터셋 정제/통합
+
+Roboflow Universe에서 Export한 folder-format 데이터셋(예: `data/external/*.folder`)을 학습에 쓰기 좋게 정제/통합하려면:
+
+```bash
+python scripts/prepare_roboflow_bristol_datasets.py
+```
+
+기본 출력:
+
+- `data/processed/bristol-roboflow-merged/` (train/valid/test + `Type-1`~`Type-7`, `metadata.csv`)
