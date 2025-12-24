@@ -43,3 +43,44 @@ python scripts/datasets/prepare_roboflow_bristol_datasets.py
 기본 출력:
 
 - `data/processed/bristol-roboflow-merged/` (train/valid/test + `Type-1`~`Type-7`, `metadata.csv`)
+
+## Dataset QA (Manifest / Leakage / Re-split)
+
+`sha256`만으로는 잡히지 않는 near-duplicate(재인코딩/리사이즈/부분 크롭)로 인해 train/valid/test 간 누수가 발생할 수 있습니다.
+아래 스크립트로 manifest 생성 → 누수 점검 → (필요 시) 클러스터 단위 재분할을 수행합니다.
+
+> `.parquet` 출력은 `pandas`/`pyarrow`가 필요합니다. (예: `python -m pip install pandas pyarrow`)
+
+### 1) Manifest 생성
+
+```bash
+python scripts/datasets/build_dataset_manifest.py \
+  --root data/processed/bristol-roboflow-merged \
+  --out manifest_v1.parquet
+```
+
+### 2) 누수 점검(FAIL-FAST)
+
+```bash
+python scripts/datasets/check_dataset_leakage.py \
+  --root data/processed/bristol-roboflow-merged \
+  --manifest data/processed/bristol-roboflow-merged/manifest_v1.parquet \
+  --out leakage_report_v1.json \
+  --emit-csv
+```
+
+### 3) 중복 클러스터 단위 재분할(Optional)
+
+```bash
+python scripts/datasets/resplit_dataset_stratified_group.py \
+  --root data/processed/bristol-roboflow-merged \
+  --manifest data/processed/bristol-roboflow-merged/manifest_v1.parquet \
+  --out-splits splits_v1.json \
+  --materialize-out data/processed/bristol-roboflow-resplit-v1 \
+  --dhash-threshold 6 \
+  --seed 42 \
+  --force
+```
+
+- near-duplicate 클러스터에서 라벨 충돌이 발견되면 기본 동작은 실패합니다.
+- 빠르게 진행해야 하면 `--allow-label-conflicts`로 우회할 수 있습니다(권장: `leak_dhash_clusters.csv`로 수동 검토/정리 후 진행).
