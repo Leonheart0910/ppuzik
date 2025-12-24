@@ -1,0 +1,23 @@
+# Data (downloaded / generated)
+/data/**
+!/data/README.md
+
+# macOS
+.DS_Store
+
+# JetBrains IDE
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments / secrets
+.venv/
+venv/
+.env
