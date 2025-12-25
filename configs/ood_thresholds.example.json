@@ -1,0 +1,6 @@
+{
+  "_note": "Example only. Real thresholds should be selected using scripts/training/select_ood_thresholds.py with a representative OOD image set.",
+  "msp_threshold": 0.5,
+  "energy_threshold": 0.0
+}
+
