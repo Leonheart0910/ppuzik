@@ -40,4 +40,71 @@ python3 scripts/datasets/prepare_roboflow_bristol_datasets.py --force
 
 - `data/processed/bristol-roboflow-merged/` (train/valid/test + `Type-1`~`Type-7`, `metadata.csv`)
 
+### 3) (Optional) Kaggle 포함 전역 병합 + 재분할
+
+Kaggle 2종까지 포함해 전역 dedup + near-duplicate 기반 재분할 데이터셋을 만들려면:
+
+```bash
+python3 scripts/datasets/prepare_bristol_global_dataset.py \
+  --mode hardlink \
+  --label-conflict-policy drop \
+  --out data/processed/bristol-global-resplit-v2 \
+  --force
+```
+
+출력:
+
+- `data/processed/bristol-global-resplit-v2/`
+
+### 4) (Optional) Day 5 baseline 학습(224)
+
+```bash
+python3 scripts/training/train_baseline_classifier.py \
+  --data-root data/processed/bristol-global-resplit-v2 \
+  --img-size 224 \
+  --aug-preset baseline
+```
+
+### 5) (Optional) 점수 개선 설정(권장: 320 + strong)
+
+```bash
+python3 scripts/training/train_baseline_classifier.py \
+  --data-root data/processed/bristol-global-resplit-v2 \
+  --backbone efficientnetv2_rw_s.ra2_in1k \
+  --img-size 320 \
+  --batch-size 16 \
+  --aug-preset strong
+```
+
+### 6) (Optional) Day 9 calibration(temperature scaling) + abstain 임계값
+
+```bash
+python3 scripts/training/calibrate_temperature_and_select_thresholds.py \
+  --data-root data/processed/bristol-global-resplit-v2 \
+  --checkpoint data/experiments/baseline/<run_id>/checkpoint_best.pt \
+  --target-risk 0.2
+```
+
 자세한 데이터 규칙/스크립트는 `data/README.md`를 참고하세요.
+
+## Inference API (FastAPI)
+
+로컬 추론 HTTP API를 실행하려면:
+
+```bash
+python3 scripts/serve/run_inference_api.py \
+  --checkpoint data/experiments/baseline/<run_id>/checkpoint_best.pt \
+  --thresholds data/experiments/calibration/<run_id>/thresholds.json
+```
+
+- (선택) bearer 토큰: `PPUZIK_API_TOKEN` (`configs/.env.example` 참고)
+
+## MCP Server (tool wrapper)
+
+로컬 MCP 서버(stdio)를 실행하려면:
+
+```bash
+python3 scripts/mcp/run_mcp_server.py \
+  --checkpoint data/experiments/baseline/<run_id>/checkpoint_best.pt \
+  --thresholds data/experiments/calibration/<run_id>/thresholds.json
+```
