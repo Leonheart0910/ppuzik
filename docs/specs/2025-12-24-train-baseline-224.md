@@ -2,7 +2,7 @@
 
 - Date: 2025-12-24
 - Owner: junseok
-- Status: Draft
+- Status: Implemented
 
 ## 1. 배경 / 문제
 
@@ -20,7 +20,7 @@
 - `train/valid/test` 폴더 구조의 ImageFolder 데이터셋을 입력으로 받아 학습/평가한다.
 - 기본 입력 크기 `224`에서 baseline 학습을 수행한다.
 - backbone은 최소 1개(필수) + 추가 1개(옵션)를 지원한다.
-  - 1순위 후보: `convnext_tiny`(ConvNeXt‑T), `efficientnetv2_s`
+  - 1순위 후보: `convnext_tiny`(ConvNeXt‑T), `efficientnetv2_rw_s.ra2_in1k`
 - 아래 산출물을 자동 생성한다.
   - best checkpoint(검증 기준)
   - `baseline_metrics.json`(valid/test)
@@ -57,9 +57,10 @@
 
 - `scripts/training/train_baseline_classifier.py`를 제공한다.
   - 입력:
-    - `--data-root` (default: `data/processed/bristol-roboflow-resplit-v1`)
-    - `--backbone` (예: `convnext_tiny`, `efficientnetv2_s`)
+    - `--data-root` (default: `data/processed/bristol-global-resplit-v2`)
+    - `--backbone` (예: `convnext_tiny`, `efficientnetv2_rw_s.ra2_in1k`)
     - `--img-size` (default: 224)
+    - `--aug-preset` (default: `baseline`, 상세는 Day 6 증강 스펙)
   - 학습(기본 전략):
     - 전이학습(pretrained) 기반
     - label smoothing(기본 0.1) 지원
@@ -85,7 +86,7 @@
 ## 8. 데이터 / 인터페이스(선택)
 
 - 입력 데이터셋 예시:
-  - `data/processed/bristol-roboflow-resplit-v1/`
+  - `data/processed/bristol-global-resplit-v1/`
 - 라벨:
   - `Type-1..Type-7` 디렉터리를 1..7로 매핑한다.
 
@@ -96,12 +97,12 @@
 
 ## 10. Acceptance Criteria (AC)
 
-- [ ] `docs/specs/2025-12-24-train-baseline-224.md`가 추가되어 있다.
-- [ ] `scripts/training/train_baseline_classifier.py` 실행으로 학습/평가가 수행된다.
-- [ ] `baseline_metrics.json`에 valid/test의 macro F1, balanced acc, per-class recall, within-1 acc, MAE, QWK가 포함된다.
-- [ ] confusion matrix가 CSV로 저장된다.
-- [ ] best checkpoint가 저장된다.
-- [ ] 로그/산출물에 이미지 원문이 포함되지 않는다.
+- [x] `docs/specs/2025-12-24-train-baseline-224.md`가 추가되어 있다.
+- [x] `scripts/training/train_baseline_classifier.py` 실행으로 학습/평가가 수행된다.
+- [x] `baseline_metrics.json`에 valid/test의 macro F1, balanced acc, per-class recall, within-1 acc, MAE, QWK가 포함된다.
+- [x] confusion matrix가 CSV로 저장된다.
+- [x] best checkpoint가 저장된다.
+- [x] 로그/산출물에 이미지 원문이 포함되지 않는다.
 
 ## 11. Test Plan
 
